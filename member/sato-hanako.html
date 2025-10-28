@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +11,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
@@ -18,17 +19,19 @@
             background: #000000;
             cursor: url('tongs.svg') 16 16, auto;
         }
-        
-        a, button, .clickable {
+
+        a,
+        button,
+        .clickable {
             cursor: url('tongs.svg') 16 16, pointer;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
         /* Header */
         header {
             background: rgba(0, 0, 0, 0.95);
@@ -41,20 +44,20 @@
             backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             font-size: 1.5rem;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 2px;
         }
-        
+
         .back-link {
             color: #ffffff;
             text-decoration: none;
@@ -62,12 +65,12 @@
             border: 1px solid #ffffff;
             transition: all 0.3s;
         }
-        
+
         .back-link:hover {
             background: #ffffff;
             color: #000000;
         }
-        
+
         /* Hero Section */
         .hero {
             padding: 120px 0 80px;
@@ -76,12 +79,12 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .profile-hero {
             position: relative;
             z-index: 2;
         }
-        
+
         .profile-image-large {
             width: 200px;
             height: 200px;
@@ -96,19 +99,26 @@
             border: 3px solid #ffffff;
             animation: profileFloat 4s infinite ease-in-out;
         }
-        
+
         @keyframes profileFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
         }
-        
+
         .hero h1 {
             font-size: 3.5rem;
             margin-bottom: 1rem;
             color: #ffffff;
             font-weight: 900;
         }
-        
+
         .hero .role {
             font-size: 1.5rem;
             color: #ffffff;
@@ -118,27 +128,27 @@
             border-radius: 25px;
             display: inline-block;
         }
-        
+
         .hero .university {
             font-size: 1.2rem;
             color: #ffffff;
             margin-bottom: 3rem;
             opacity: 0.9;
         }
-        
+
         /* Stats Section */
         .stats {
             padding: 80px 0;
             background: #ffffff;
             color: #000000;
         }
-        
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 3rem;
         }
-        
+
         .stat-card {
             text-align: center;
             padding: 2rem;
@@ -149,7 +159,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .stat-card::before {
             content: '';
             position: absolute;
@@ -157,20 +167,25 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
             animation: shimmer 3s infinite;
         }
-        
+
         @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
         }
-        
+
         .stat-card:hover {
             transform: translateY(-10px) scale(1.05);
             box-shadow: 0 20px 40px rgba(255, 68, 68, 0.4);
         }
-        
+
         .stat-number {
             font-size: 3rem;
             font-weight: 900;
@@ -179,7 +194,7 @@
             position: relative;
             z-index: 1;
         }
-        
+
         .stat-label {
             font-size: 1.1rem;
             color: #ffffff;
@@ -187,31 +202,31 @@
             position: relative;
             z-index: 1;
         }
-        
+
         /* Skills Section */
         .skills {
             padding: 80px 0;
             background: #000000;
         }
-        
+
         .section-title {
             text-align: center;
             margin-bottom: 4rem;
         }
-        
+
         .section-title h2 {
             font-size: 3rem;
             color: #ffffff;
             margin-bottom: 1rem;
             font-weight: 900;
         }
-        
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 3rem;
         }
-        
+
         .skill-category {
             background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
             padding: 3rem;
@@ -220,63 +235,63 @@
             transition: all 0.3s;
             position: relative;
         }
-        
+
         .skill-category:hover {
             border-color: #ffffff;
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(255, 68, 68, 0.2);
         }
-        
+
         .skill-category h3 {
             font-size: 1.8rem;
             color: #ff4444;
             margin-bottom: 2rem;
             text-align: center;
         }
-        
+
         .skill-bars {
             margin-bottom: 2rem;
         }
-        
+
         .skill-item {
             margin-bottom: 1.5rem;
         }
-        
+
         .skill-name {
             display: flex;
             justify-content: space-between;
             margin-bottom: 0.5rem;
             color: #ffffff;
         }
-        
+
         .skill-bar {
             height: 10px;
             background: #333333;
             border-radius: 5px;
             overflow: hidden;
         }
-        
+
         .skill-progress {
             height: 100%;
             background: linear-gradient(90deg, #ff4444, #ff6666, #ff8888);
             transition: width 2s ease;
             border-radius: 5px;
         }
-        
+
         /* Projects Section */
         .projects {
             padding: 80px 0;
             background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
             color: #000000;
         }
-        
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 3rem;
             margin-top: 3rem;
         }
-        
+
         .project-card {
             background: #ffffff;
             color: #000000;
@@ -284,40 +299,40 @@
             border-radius: 15px;
             border: 2px solid #ff4444;
             transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
-        
+
         .project-card:hover {
             border-color: #000000;
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         }
-        
+
         .project-date {
             color: #ff4444;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             font-weight: bold;
         }
-        
+
         .project-card h3 {
             font-size: 1.8rem;
             margin-bottom: 1rem;
             color: #000000;
         }
-        
+
         .project-description {
             margin-bottom: 2rem;
             line-height: 1.8;
             color: #333333;
         }
-        
+
         .project-tech {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-        
+
         .tech-tag {
             background: linear-gradient(135deg, #ff4444 0%, #ff6666 100%);
             color: #ffffff;
@@ -326,20 +341,20 @@
             border-radius: 15px;
             font-weight: 500;
         }
-        
+
         /* Achievements Section */
         .achievements {
             padding: 80px 0;
             background: #000000;
         }
-        
+
         .achievements-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 3rem;
             margin-top: 3rem;
         }
-        
+
         .achievement-card {
             background: linear-gradient(135deg, #ff4444 0%, #000000 100%);
             color: #ffffff;
@@ -350,34 +365,34 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .achievement-card:hover {
             transform: scale(1.05);
         }
-        
+
         .achievement-icon {
             font-size: 4rem;
             margin-bottom: 1rem;
         }
-        
+
         .achievement-title {
             font-size: 1.5rem;
             margin-bottom: 1rem;
             font-weight: bold;
         }
-        
+
         .achievement-description {
             opacity: 0.9;
             line-height: 1.6;
         }
-        
+
         /* Testimonial Section */
         .testimonial {
             padding: 80px 0;
             background: linear-gradient(135deg, #ff4444 0%, #ffffff 100%);
             text-align: center;
         }
-        
+
         .testimonial-content {
             max-width: 800px;
             margin: 0 auto;
@@ -387,7 +402,7 @@
             position: relative;
             color: #000000;
         }
-        
+
         .quote-mark {
             font-size: 6rem;
             color: #ff4444;
@@ -395,7 +410,7 @@
             top: -2rem;
             left: 2rem;
         }
-        
+
         .testimonial-text {
             font-size: 1.5rem;
             line-height: 1.8;
@@ -403,12 +418,12 @@
             font-style: italic;
             color: #000000;
         }
-        
+
         .testimonial-author {
             color: #666666;
             font-size: 1.1rem;
         }
-        
+
         /* Contact Section */
         .contact {
             padding: 80px 0;
@@ -416,7 +431,7 @@
             color: #000000;
             text-align: center;
         }
-        
+
         .social-links {
             display: flex;
             justify-content: center;
@@ -424,7 +439,7 @@
             margin-top: 3rem;
             flex-wrap: wrap;
         }
-        
+
         .social-link {
             display: flex;
             align-items: center;
@@ -437,13 +452,13 @@
             transition: all 0.3s;
             font-weight: 500;
         }
-        
+
         .social-link:hover {
             background: linear-gradient(135deg, #000000 0%, #333333 100%);
             transform: translateY(-3px) scale(1.05);
             box-shadow: 0 10px 20px rgba(255, 68, 68, 0.3);
         }
-        
+
         /* Back to Top */
         .back-to-top {
             position: fixed;
@@ -462,31 +477,50 @@
             z-index: 1000;
             transition: all 0.3s;
         }
-        
+
         .back-to-top:hover {
             background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
             color: #ff4444;
             transform: scale(1.2);
         }
-        
+
         /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .achievements-grid { grid-template-columns: 1fr; }
-            .social-links { flex-direction: column; align-items: center; }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
         <div class="container">
             <div class="header-content">
                 <div class="logo">AutoAIze</div>
-                <a href="mock_website.html#students" class="back-link">← メンバー一覧に戻る</a>
+                <a href="../index.html#students" class="back-link">← メンバー一覧に戻る</a>
             </div>
         </div>
     </header>
@@ -566,7 +600,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
                     <h3>バックエンド</h3>
                     <div class="skill-bars">
@@ -599,7 +633,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
                     <h3>クラウド & DevOps</h3>
                     <div class="skill-bars">
@@ -647,7 +681,8 @@
                     <div class="project-date">2024年11月</div>
                     <h3>ECサイトリニューアル</h3>
                     <div class="project-description">
-                        大手アパレル企業のECサイトをフルリニューアル。React + TypeScriptでモダンなSPAを構築し、ページ読み込み速度を60%向上。売上も前年比150%を達成し、クライアントから高い評価を獲得。
+                        大手アパレル企業のECサイトをフルリニューアル。React +
+                        TypeScriptでモダンなSPAを構築し、ページ読み込み速度を60%向上。売上も前年比150%を達成し、クライアントから高い評価を獲得。
                     </div>
                     <div class="project-tech">
                         <span class="tech-tag">React</span>
@@ -656,7 +691,7 @@
                         <span class="tech-tag">Stripe</span>
                     </div>
                 </div>
-                
+
                 <div class="project-card">
                     <div class="project-date">2024年9月</div>
                     <h3>リアルタイム協業ツール</h3>
@@ -670,7 +705,7 @@
                         <span class="tech-tag">Redis</span>
                     </div>
                 </div>
-                
+
                 <div class="project-card">
                     <div class="project-date">2024年7月</div>
                     <h3>スマートダッシュボード</h3>
@@ -702,7 +737,7 @@
                         TechCrunch Tokyo 2024にて、AIを活用した学習支援アプリで最優秀賞を受賞。48時間でMVPを完成させ、審査員から高評価。
                     </div>
                 </div>
-                
+
                 <div class="achievement-card">
                     <div class="achievement-icon">🌟</div>
                     <div class="achievement-title">AWS認定資格</div>
@@ -710,7 +745,7 @@
                         AWS Certified Solutions Architect - Associateを取得。クラウドインフラの設計・構築に関する専門知識を証明。
                     </div>
                 </div>
-                
+
                 <div class="achievement-card">
                     <div class="achievement-icon">💡</div>
                     <div class="achievement-title">オープンソース貢献</div>
@@ -773,7 +808,7 @@
 
     <script>
         // お肉をつまむエフェクト
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             const meat = document.createElement('div');
             meat.style.position = 'fixed';
             meat.style.left = e.clientX - 12 + 'px';
@@ -784,7 +819,7 @@
             meat.innerHTML = '🥩';
             meat.style.animation = 'grabMeat 0.8s ease-out forwards';
             document.body.appendChild(meat);
-            
+
             setTimeout(() => {
                 meat.remove();
             }, 800);
@@ -813,4 +848,5 @@
         });
     </script>
 </body>
+
 </html>

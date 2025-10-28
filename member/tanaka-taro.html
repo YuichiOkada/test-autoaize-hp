@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鈴木 一郎 | AutoAIze Student Spotlight</title>
+    <title>田中 太郎 | AutoAIze Student Spotlight</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
@@ -18,17 +19,19 @@
             background: #000000;
             cursor: url('tongs.svg') 16 16, auto;
         }
-        
-        a, button, .clickable {
+
+        a,
+        button,
+        .clickable {
             cursor: url('tongs.svg') 16 16, pointer;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
-        
+
         /* Header */
         header {
             background: rgba(0, 0, 0, 0.95);
@@ -41,20 +44,20 @@
             backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .logo {
             font-size: 1.5rem;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: 2px;
         }
-        
+
         .back-link {
             color: #ffffff;
             text-decoration: none;
@@ -62,360 +65,279 @@
             border: 1px solid #ffffff;
             transition: all 0.3s;
         }
-        
+
         .back-link:hover {
             background: #ffffff;
             color: #000000;
         }
-        
+
         /* Hero Section */
         .hero {
             padding: 120px 0 80px;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
             text-align: center;
             position: relative;
             overflow: hidden;
         }
-        
+
         .profile-hero {
             position: relative;
             z-index: 2;
         }
-        
+
         .profile-image-large {
             width: 200px;
             height: 200px;
-            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            background: #ffffff;
             border-radius: 50%;
             margin: 0 auto 2rem;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 5rem;
-            color: #0f3460;
-            border: 3px solid #4fc3f7;
-            animation: dataFloat 4s infinite ease-in-out;
-            box-shadow: 0 0 30px rgba(79, 195, 247, 0.5);
+            color: #000000;
+            border: 3px solid #ff4444;
+            animation: profilePulse 3s infinite ease-in-out;
         }
-        
-        @keyframes dataFloat {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-15px) scale(1.02); }
+
+        @keyframes profilePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(255, 68, 68, 0.6);
+            }
         }
-        
+
         .hero h1 {
             font-size: 3.5rem;
             margin-bottom: 1rem;
             color: #ffffff;
             font-weight: 900;
         }
-        
+
         .hero .role {
             font-size: 1.5rem;
-            color: #4fc3f7;
+            color: #ff4444;
             margin-bottom: 2rem;
-            background: rgba(79, 195, 247, 0.1);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            display: inline-block;
-            border: 1px solid #4fc3f7;
         }
-        
+
         .hero .university {
             font-size: 1.2rem;
-            color: #b0bec5;
+            color: #cccccc;
             margin-bottom: 3rem;
-            opacity: 0.9;
         }
-        
+
         /* Stats Section */
         .stats {
             padding: 80px 0;
             background: #ffffff;
             color: #000000;
         }
-        
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 3rem;
         }
-        
+
         .stat-card {
             text-align: center;
             padding: 2rem;
-            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            background: #000000;
             color: #ffffff;
-            border-radius: 15px;
+            border: 2px solid #ff4444;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid #4fc3f7;
         }
-        
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(79,195,247,0.1), transparent);
-            animation: dataShimmer 3s infinite;
-        }
-        
-        @keyframes dataShimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        
+
         .stat-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 68, 68, 0.3);
         }
-        
+
         .stat-number {
             font-size: 3rem;
             font-weight: 900;
-            color: #4fc3f7;
+            color: #ff4444;
             margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
         }
-        
+
         .stat-label {
             font-size: 1.1rem;
-            color: #ffffff;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
+            color: #cccccc;
         }
-        
+
         /* Skills Section */
         .skills {
             padding: 80px 0;
             background: #000000;
         }
-        
+
         .section-title {
             text-align: center;
             margin-bottom: 4rem;
         }
-        
+
         .section-title h2 {
             font-size: 3rem;
             color: #ffffff;
             margin-bottom: 1rem;
             font-weight: 900;
         }
-        
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 3rem;
         }
-        
+
         .skill-category {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: #1a1a1a;
             padding: 3rem;
-            border-radius: 15px;
-            border: 1px solid #4fc3f7;
+            border: 1px solid #333333;
             transition: all 0.3s;
-            position: relative;
         }
-        
+
         .skill-category:hover {
-            border-color: #ffffff;
+            border-color: #ff4444;
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(79, 195, 247, 0.2);
         }
-        
+
         .skill-category h3 {
             font-size: 1.8rem;
-            color: #4fc3f7;
+            color: #ff4444;
             margin-bottom: 2rem;
-            text-align: center;
         }
-        
+
         .skill-bars {
             margin-bottom: 2rem;
         }
-        
+
         .skill-item {
             margin-bottom: 1.5rem;
         }
-        
+
         .skill-name {
             display: flex;
             justify-content: space-between;
             margin-bottom: 0.5rem;
             color: #ffffff;
         }
-        
+
         .skill-bar {
-            height: 10px;
+            height: 8px;
             background: #333333;
-            border-radius: 5px;
+            border-radius: 4px;
             overflow: hidden;
         }
-        
+
         .skill-progress {
             height: 100%;
-            background: linear-gradient(90deg, #4fc3f7, #29b6f6, #03a9f4);
+            background: linear-gradient(90deg, #ff4444, #ff6666);
             transition: width 2s ease;
-            border-radius: 5px;
         }
-        
+
         /* Projects Section */
         .projects {
             padding: 80px 0;
-            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            background: #ffffff;
             color: #000000;
         }
-        
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 3rem;
             margin-top: 3rem;
         }
-        
+
         .project-card {
-            background: #ffffff;
-            color: #000000;
+            background: #000000;
+            color: #ffffff;
             padding: 3rem;
-            border-radius: 15px;
-            border: 2px solid #4fc3f7;
+            border: 2px solid #000000;
             transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-        
+
         .project-card:hover {
-            border-color: #0f3460;
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.3);
+            border-color: #ff4444;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
         }
-        
+
         .project-date {
-            color: #4fc3f7;
+            color: #ff4444;
             font-size: 0.9rem;
             margin-bottom: 1rem;
-            font-weight: bold;
         }
-        
+
         .project-card h3 {
             font-size: 1.8rem;
             margin-bottom: 1rem;
-            color: #0f3460;
+            color: #ffffff;
         }
-        
+
         .project-description {
             margin-bottom: 2rem;
             line-height: 1.8;
-            color: #333333;
+            color: #cccccc;
         }
-        
+
         .project-tech {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
         }
-        
+
         .tech-tag {
-            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            background: #ff4444;
             color: #ffffff;
             padding: 0.3rem 0.8rem;
             font-size: 0.9rem;
-            border-radius: 15px;
-            font-weight: 500;
+            border-radius: 3px;
         }
-        
-        /* Achievements Section */
-        .achievements {
-            padding: 80px 0;
-            background: #000000;
-        }
-        
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        
-        .achievement-card {
-            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
-            color: #ffffff;
-            padding: 3rem;
-            border-radius: 15px;
-            text-align: center;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid #4fc3f7;
-        }
-        
-        .achievement-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(79, 195, 247, 0.3);
-        }
-        
-        .achievement-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-        
-        .achievement-title {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: bold;
-            color: #4fc3f7;
-        }
-        
-        .achievement-description {
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-        
+
         /* Testimonial Section */
         .testimonial {
             padding: 80px 0;
-            background: linear-gradient(135deg, #4fc3f7 0%, #ffffff 100%);
+            background: #000000;
             text-align: center;
         }
-        
+
         .testimonial-content {
             max-width: 800px;
             margin: 0 auto;
             padding: 4rem;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
+            border: 2px solid #ff4444;
             position: relative;
-            color: #000000;
-            border: 2px solid #4fc3f7;
         }
-        
+
         .quote-mark {
             font-size: 6rem;
-            color: #4fc3f7;
+            color: #ff4444;
             position: absolute;
             top: -2rem;
             left: 2rem;
         }
-        
+
         .testimonial-text {
             font-size: 1.5rem;
             line-height: 1.8;
             margin-bottom: 2rem;
             font-style: italic;
-            color: #000000;
+            color: #ffffff;
         }
-        
+
         .testimonial-author {
-            color: #666666;
+            color: #cccccc;
             font-size: 1.1rem;
         }
-        
+
         /* Contact Section */
         .contact {
             padding: 80px 0;
@@ -423,7 +345,7 @@
             color: #000000;
             text-align: center;
         }
-        
+
         .social-links {
             display: flex;
             justify-content: center;
@@ -431,32 +353,31 @@
             margin-top: 3rem;
             flex-wrap: wrap;
         }
-        
+
         .social-link {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             padding: 1rem 2rem;
-            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            background: #000000;
             color: #ffffff;
             text-decoration: none;
-            border-radius: 25px;
+            border: 2px solid #000000;
             transition: all 0.3s;
-            font-weight: 500;
         }
-        
+
         .social-link:hover {
-            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 20px rgba(79, 195, 247, 0.3);
+            background: #ff4444;
+            border-color: #ff4444;
+            transform: translateY(-3px);
         }
-        
+
         /* Back to Top */
         .back-to-top {
             position: fixed;
             bottom: 30px;
             left: 30px;
-            background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+            background: #ff4444;
             color: #ffffff;
             width: 50px;
             height: 50px;
@@ -469,31 +390,46 @@
             z-index: 1000;
             transition: all 0.3s;
         }
-        
+
         .back-to-top:hover {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-            color: #4fc3f7;
-            transform: scale(1.2);
+            background: #ffffff;
+            color: #000000;
+            transform: scale(1.1);
         }
-        
+
         /* Responsive */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .achievements-grid { grid-template-columns: 1fr; }
-            .social-links { flex-direction: column; align-items: center; }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <header>
         <div class="container">
             <div class="header-content">
                 <div class="logo">AutoAIze</div>
-                <a href="mock_website.html#students" class="back-link">← メンバー一覧に戻る</a>
+                <a href="../index.html#students" class="back-link">← メンバー一覧に戻る</a>
             </div>
         </div>
     </header>
@@ -502,10 +438,10 @@
     <section class="hero">
         <div class="container">
             <div class="profile-hero">
-                <div class="profile-image-large">🧑‍💻</div>
-                <h1>鈴木 一郎</h1>
-                <div class="role">データサイエンティスト</div>
-                <div class="university">早稲田大学 創造理工学部大学院 1年</div>
+                <div class="profile-image-large">👨‍💻</div>
+                <h1>田中 太郎</h1>
+                <div class="role">AIエンジニア</div>
+                <div class="university">東京大学 工学部 4年</div>
             </div>
         </div>
     </section>
@@ -515,20 +451,20 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-number">18</div>
-                    <div class="stat-label">分析プロジェクト</div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">完了プロジェクト</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">Expert</div>
-                    <div class="stat-label">Kaggleランク</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">AIコンペ入賞</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">1.3年</div>
+                    <div class="stat-number">2年</div>
                     <div class="stat-label">インターン経験</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">94%</div>
-                    <div class="stat-label">予測精度</div>
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">プロジェクト成功率</div>
                 </div>
             </div>
         </div>
@@ -542,44 +478,44 @@
             </div>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <h3>データ分析</h3>
+                    <h3>プログラミング</h3>
                     <div class="skill-bars">
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>R</span>
-                                <span>93%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 93%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">
                                 <span>Python</span>
-                                <span>88%</span>
+                                <span>95%</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 88%"></div>
+                                <div class="skill-progress" style="width: 95%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>SQL</span>
-                                <span>91%</span>
+                                <span>JavaScript</span>
+                                <span>85%</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 91%"></div>
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>C++</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h3>機械学習</h3>
+                    <h3>AI/機械学習</h3>
                     <div class="skill-bars">
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>scikit-learn</span>
+                                <span>TensorFlow</span>
                                 <span>90%</span>
                             </div>
                             <div class="skill-bar">
@@ -588,53 +524,53 @@
                         </div>
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>XGBoost</span>
-                                <span>87%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 87%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-name">
-                                <span>時系列解析</span>
+                                <span>PyTorch</span>
                                 <span>85%</span>
                             </div>
                             <div class="skill-bar">
                                 <div class="skill-progress" style="width: 85%"></div>
                             </div>
                         </div>
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <span>Computer Vision</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
+
                 <div class="skill-category">
-                    <h3>ビジネス分析</h3>
+                    <h3>データサイエンス</h3>
                     <div class="skill-bars">
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>Tableau</span>
-                                <span>86%</span>
+                                <span>Pandas</span>
+                                <span>88%</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 86%"></div>
+                                <div class="skill-progress" style="width: 88%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>Power BI</span>
-                                <span>82%</span>
+                                <span>NumPy</span>
+                                <span>90%</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 82%"></div>
+                                <div class="skill-progress" style="width: 90%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
                             <div class="skill-name">
-                                <span>統計学</span>
-                                <span>89%</span>
+                                <span>scikit-learn</span>
+                                <span>85%</span>
                             </div>
                             <div class="skill-bar">
-                                <div class="skill-progress" style="width: 89%"></div>
+                                <div class="skill-progress" style="width: 85%"></div>
                             </div>
                         </div>
                     </div>
@@ -652,77 +588,43 @@
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-date">2024年10月</div>
-                    <h3>需要予測モデル構築</h3>
+                    <h3>リアルタイム画像認識システム</h3>
                     <div class="project-description">
-                        小売業界向けの高精度需要予測システム。時系列解析とアンサンブル学習を組み合わせ、94%の予測精度を達成。在庫最適化により年間35%のコスト削減を実現し、クライアントの業績向上に大きく貢献。
+                        製造業向けの品質管理AIシステム。カメラで撮影した製品画像から不良品を99.2%の精度で検出。プロジェクトリーダーとして3名のチームを指揮し、2ヶ月で本格運用を開始。
                     </div>
                     <div class="project-tech">
-                        <span class="tech-tag">R</span>
-                        <span class="tech-tag">Prophet</span>
-                        <span class="tech-tag">XGBoost</span>
-                        <span class="tech-tag">Shiny</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Docker</span>
                     </div>
                 </div>
-                
+
                 <div class="project-card">
                     <div class="project-date">2024年8月</div>
-                    <h3>顧客行動分析ダッシュボード</h3>
+                    <h3>自然言語処理チャットボット</h3>
                     <div class="project-description">
-                        ECサイトの顧客行動を分析するリアルタイムダッシュボード。クラスタリングとRFM分析により顧客セグメンテーションを実施し、マーケティングROIを45%向上。Tableauでインタラクティブな可視化を提供。
+                        カスタマーサポート自動化のためのAIチャットボット。GPT-4をベースにファインチューニングを実施し、顧客満足度92%を達成。サポート業務の70%を自動化に成功。
                     </div>
                     <div class="project-tech">
                         <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Tableau</span>
+                        <span class="tech-tag">OpenAI API</span>
+                        <span class="tech-tag">FastAPI</span>
                         <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">K-means</span>
                     </div>
                 </div>
-                
+
                 <div class="project-card">
                     <div class="project-date">2024年6月</div>
-                    <h3>Kaggleコンペティション</h3>
+                    <h3>予測分析ダッシュボード</h3>
                     <div class="project-description">
-                        Tabular Playground Seriesで上位3%にランクイン。特徴量エンジニアリングとアンサンブル学習を駆使し、Expert rankを獲得。チーム戦略とコードの可読性も評価され、Kaggle Masterへの道筋を築いた。
+                        売上データを基にした需要予測システム。機械学習モデルで3ヶ月先の売上を予測し、在庫最適化により35%のコスト削減を実現。React + Pythonのフルスタック開発。
                     </div>
                     <div class="project-tech">
+                        <span class="tech-tag">React</span>
                         <span class="tech-tag">Python</span>
-                        <span class="tech-tag">LightGBM</span>
-                        <span class="tech-tag">Feature Engineering</span>
-                        <span class="tech-tag">Ensemble</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="achievements">
-        <div class="container">
-            <div class="section-title">
-                <h2>受賞歴 & 成果</h2>
-            </div>
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">🏆</div>
-                    <div class="achievement-title">Kaggle Expert</div>
-                    <div class="achievement-description">
-                        Kaggleコンペティションで継続的に上位入賞を果たし、Expert rankを獲得。データサイエンス分野での実力を国際的に証明。
-                    </div>
-                </div>
-                
-                <div class="achievement-card">
-                    <div class="achievement-icon">📊</div>
-                    <div class="achievement-title">統計検定1級合格</div>
-                    <div class="achievement-description">
-                        統計学の最高峰資格である統計検定1級に合格。理論と実践の両面で高度な統計知識を証明し、データ分析の専門性を確立。
-                    </div>
-                </div>
-                
-                <div class="achievement-card">
-                    <div class="achievement-icon">💡</div>
-                    <div class="achievement-title">論文発表</div>
-                    <div class="achievement-description">
-                        機械学習アルゴリズムの改良に関する研究論文を国際会議で発表。アカデミックな研究成果も業界から高く評価されている。
+                        <span class="tech-tag">scikit-learn</span>
+                        <span class="tech-tag">MySQL</span>
                     </div>
                 </div>
             </div>
@@ -733,15 +635,15 @@
     <section class="testimonial">
         <div class="container">
             <div class="section-title">
-                <h2>データサイエンスリーダーからの評価</h2>
+                <h2>メンターからの評価</h2>
             </div>
             <div class="testimonial-content">
                 <div class="quote-mark">"</div>
                 <div class="testimonial-text">
-                    鈴木くんは数学的背景と実装力を兼ね備えた稀有な人材です。複雑なデータからビジネス価値のある洞察を導き出す能力は素晴らしく、常にクライアントの課題解決を第一に考える姿勢が印象的。彼のような次世代データサイエンティストがいることで、我々の分析力はさらに向上しています。
+                    田中くんは技術力もさることながら、チームをまとめるリーダーシップが素晴らしい。複雑な問題に対しても冷静に分析し、最適な解決策を見つけ出す能力は、まさに次世代のAIエンジニアそのものです。彼の成長を見ていると、AIの未来が明るく感じられます。
                 </div>
                 <div class="testimonial-author">
-                    高橋 理恵 - AutoAIze データサイエンスリーダー
+                    山田 健二 - AutoAIze CTO
                 </div>
             </div>
         </div>
@@ -752,24 +654,24 @@
         <div class="container">
             <div class="section-title">
                 <h2>コンタクト</h2>
-                <p>データ分析やビジネスインテリジェンスのご相談など、お気軽にご連絡ください</p>
+                <p>プロジェクトのご相談やコラボレーションなど、お気軽にご連絡ください</p>
             </div>
             <div class="social-links">
                 <a href="#" class="social-link">
                     <span>📧</span>
-                    <span>suzuki.ichiro@autoaize.com</span>
-                </a>
-                <a href="#" class="social-link">
-                    <span>🏆</span>
-                    <span>Kaggle</span>
-                </a>
-                <a href="#" class="social-link">
-                    <span>📝</span>
-                    <span>Medium</span>
+                    <span>tanaka.taro@autoaize.com</span>
                 </a>
                 <a href="#" class="social-link">
                     <span>🐙</span>
                     <span>GitHub</span>
+                </a>
+                <a href="#" class="social-link">
+                    <span>💼</span>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="#" class="social-link">
+                    <span>🐦</span>
+                    <span>Twitter</span>
                 </a>
             </div>
         </div>
@@ -780,7 +682,7 @@
 
     <script>
         // お肉をつまむエフェクト
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             const meat = document.createElement('div');
             meat.style.position = 'fixed';
             meat.style.left = e.clientX - 12 + 'px';
@@ -791,7 +693,7 @@
             meat.innerHTML = '🥩';
             meat.style.animation = 'grabMeat 0.8s ease-out forwards';
             document.body.appendChild(meat);
-            
+
             setTimeout(() => {
                 meat.remove();
             }, 800);
@@ -820,4 +722,5 @@
         });
     </script>
 </body>
+
 </html>
