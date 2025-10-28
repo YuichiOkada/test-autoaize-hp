@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社AutoAIze - AIとシステムで、ビジネスの未来を自動化する</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #000000;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Neural Network Background */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .neuron {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        .connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+            animation: flow 3s infinite linear;
+            opacity: 0.6;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        @keyframes flow {
+            0% { opacity: 0; transform: translateX(-100px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(100px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ffffff, transparent);
+            animation: glow 2s infinite ease-in-out;
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            letter-spacing: 1px;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: #000000;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out, textGlow 3s infinite ease-in-out;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            letter-spacing: 1px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            border: 2px solid #ffffff;
+            border-radius: 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-block;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+        
+        .btn-primary {
+            background: transparent;
+            color: #ffffff;
+        }
+        
+        .btn-primary:hover::before {
+            left: 0;
+        }
+        
+        .btn-primary:hover {
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #ffffff;
+            color: #000000;
+        }
+        
+        .btn-secondary::before {
+            background: #000000;
+        }
+        
+        .btn-secondary:hover::before {
+            left: 0;
+        }
+        
+        .btn-secondary:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+        
+        /* AI Circuit Animation */
+        .ai-circuit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            opacity: 0.1;
+            animation: rotate 30s infinite linear;
+        }
+        
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .circuit-line {
+            position: absolute;
+            background: #ffffff;
+            animation: circuit-flow 2s infinite ease-in-out;
+        }
+        
+        @keyframes circuit-flow {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px #ffffff; }
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: #ffffff;
+            color: #000000;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            color: #000000;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.3rem;
+            color: #666666;
+            letter-spacing: 1px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .service-card {
+            background: #000000;
+            color: #ffffff;
+            padding: 3rem;
+            border: 1px solid #333333;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: #ffffff;
+            color: #000000;
+            border-radius: 0;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            background: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+        
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .service-card p {
+            color: #cccccc;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Strengths Section */
+        .strengths {
+            padding: 100px 0;
+            background: #000000;
+            position: relative;
+        }
+        
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+        
+        .strength-item {
+            text-align: center;
+            position: relative;
+        }
+        
+        .strength-icon {
+            width: 120px;
+            height: 120px;
+            background: #ffffff;
+            color: #000000;
+            border-radius: 0;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            animation: float 3s infinite ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .strength-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0,0,0,0.1), transparent);
+            animation: scan 2s infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .strength-item h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .strength-item p {
+            color: #cccccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Students Section */
+        .students {
+            padding: 100px 0;
+            background: #ffffff;
+            color: #000000;
+        }
+        
+        .section-subtitle {
+            font-size: 2.5rem;
+            margin: 4rem 0 3rem;
+            text-align: center;
+            color: #000000;
+            font-weight: 700;
+        }
+        
+        /* 活躍ハイライト */
+        .student-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .highlight-card {
+            background: #000000;
+            color: #ffffff;
+            padding: 3rem;
+            text-align: center;
+            border: 2px solid #333333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .highlight-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .highlight-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .highlight-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+        
+        /* 学生プロフィール */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .profile-card {
+            background: #f8f8f8;
+            padding: 3rem;
+            border: 2px solid #000000;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .profile-card:hover h4,
+        .profile-card:hover .profile-role {
+            color: #ffffff;
+        }
+        
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-card:hover .profile-image {
+            background: #ffffff;
+        }
+        
+        .profile-placeholder {
+            font-size: 3rem;
+        }
+        
+        .profile-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #000000;
+            font-weight: 700;
+        }
+        
+        .profile-role {
+            color: #666666;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .profile-achievement {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .profile-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-tag {
+            background: #000000;
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+            border: 1px solid #000000;
+        }
+        
+        .profile-card:hover .skill-tag {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+        
+        .profile-social {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .social-link {
+            color: #000000;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid #000000;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .profile-card:hover .social-link {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* プロフィールオーバーレイ */
+        .profile-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 68, 68, 0.9);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: inherit;
+            z-index: 3;
+        }
+
+        .profile-card:hover .profile-overlay {
+            opacity: 1;
+        }
+
+        /* プロフィール体験談 */
+        .profile-testimonial {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            color: #ffffff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: inherit;
+            z-index: 2;
+        }
+
+        .profile-card:hover .profile-testimonial {
+            opacity: 1;
+        }
+
+        .testimonial-content {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #ffffff;
+            margin-bottom: 0;
+        }
+
+        .testimonial-button {
+            background: linear-gradient(135deg, #ff4444 0%, #ff6666 100%);
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-button:hover {
+            background: linear-gradient(135deg, #ff6666 0%, #ff8888 100%);
+            transform: scale(1.05);
+        }
+        
+        .social-link:hover {
+            background: #ff4444;
+            color: #ffffff !important;
+            border-color: #ff4444 !important;
+        }
+        
+        /* プロジェクト実績 */
+        .projects-timeline {
+            margin-top: 3rem;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-date {
+            flex-shrink: 0;
+            width: 120px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff4444;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .timeline-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #666666;
+        }
+        
+        .project-members {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .member-tag {
+            background: #000000;
+            color: #ffffff;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        /* インターン体験談 */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: #000000;
+            color: #ffffff;
+            padding: 3rem;
+            position: relative;
+            border: 2px solid #000000;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-color: #ff4444;
+        }
+        
+        .testimonial-quote {
+            font-size: 4rem;
+            color: #ff4444;
+            line-height: 1;
+            margin-bottom: -1rem;
+        }
+        
+        .testimonial-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author strong {
+            display: block;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        .testimonial-author span {
+            color: #cccccc;
+            font-size: 1rem;
+        }
+        
+        /* Recruitment Section */
+        .recruitment {
+            padding: 100px 0;
+            background: #000000;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .recruitment h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .recruitment p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #ffffff;
+            color: #000000;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        
+        .contact-form {
+            background: #000000;
+            color: #ffffff;
+            padding: 4rem;
+            border: 1px solid #333333;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #333333;
+            background: #000000;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info h3 {
+            color: #000000;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .contact-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #000000;
+            color: #ffffff;
+            border: 1px solid #333333;
+        }
+        
+        .contact-item strong {
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #000000;
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid #333333;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-section ul li a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333333;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* トングカーソル */
+        body {
+            cursor: url('tongs.svg') 16 16, auto;
+        }
+
+        a, button, input[type="submit"], input[type="button"], 
+        .clickable, .btn, nav a, .service-card, .strength-item, 
+        .contact-item, .kalbi-night-button, .profile-card, .highlight-card {
+            cursor: url('tongs.svg') 16 16, pointer;
+        }
+
+        /* お肉をつまむエフェクト */
+        .meat-grab {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 24px;
+            animation: grabMeat 0.8s ease-out forwards;
+        }
+
+        @keyframes grabMeat {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2) rotate(-10deg);
+            }
+            100% {
+                transform: scale(0.8) rotate(20deg) translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        /* カルビナイト促進オーバーレイ */
+        .kalbi-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            z-index: 8888;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(0px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .kalbi-overlay.show {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(2px);
+            pointer-events: all;
+        }
+
+        .kalbi-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            pointer-events: none;
+        }
+
+        .kalbi-message {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 450px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: kalbi-pulse 3s infinite;
+            transform: scale(0.7) translateY(30px);
+            transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .kalbi-overlay.show .kalbi-message {
+            transform: scale(1) translateY(0);
+        }
+
+        /* 閉じるボタン */
+        .kalbi-close {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: url('tongs.svg') 16 16, pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .kalbi-close:hover {
+            background: #ff4444;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .kalbi-message h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .kalbi-message p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .kalbi-message .kalbi-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* カルビナイトフローティングボタン */
+        .kalbi-night-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 5px 20px rgba(255, 68, 68, 0.5);
+            z-index: 9999;
+            animation: kalbi-pulse 2s infinite;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #ffffff;
+        }
+
+        .kalbi-night-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 30px rgba(255, 68, 68, 0.7);
+            background: linear-gradient(135deg, #ff6666 0%, #ff0000 100%);
+        }
+
+        @keyframes kalbi-pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(255, 68, 68, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 5px 30px rgba(255, 68, 68, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 20px rgba(255, 68, 68, 0.5);
+            }
+        }
+
+        .kalbi-icon {
+            font-size: 20px;
+            animation: meat-sizzle 1s infinite alternate;
+        }
+
+        @keyframes meat-sizzle {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        /* カルビナイトボタンの吹き出し */
+        .kalbi-bubble {
+            position: absolute;
+            bottom: 70px;
+            right: -10px;
+            background: #ffffff;
+            color: #000000;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(10px) scale(0.8);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+            z-index: 10001;
+            border: 2px solid #ff4444;
+        }
+
+        .kalbi-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 12px solid #ffffff;
+        }
+
+        .kalbi-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 32px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid #ff4444;
+        }
+
+        .kalbi-bubble.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .kalbi-bubble.hide {
+            opacity: 0;
+            transform: translateY(10px) scale(0.8);
+        }
+
+        /* 吹き出しアニメーション */
+        @keyframes bubbleBounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            40% {
+                transform: translateY(-5px) scale(1.05);
+            }
+            60% {
+                transform: translateY(-3px) scale(1.02);
+            }
+        }
+
+        .kalbi-bubble.bounce {
+            animation: bubbleBounce 1s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 1px;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .ai-circuit {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .kalbi-night-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            /* モバイルではトングカーソル無効 */
+            body, a, button, input, .clickable {
+                cursor: auto !important;
+            }
+
+            /* 学生セクションのモバイル対応 */
+            .student-highlights {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .profiles-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .timeline-date {
+                width: auto;
+            }
+
+            .kalbi-message {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+
+            .kalbi-message h3 {
+                font-size: 1.8rem;
+            }
+
+            .kalbi-message p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div class="neural-bg" id="neuralBg"></div>
+
+    <!-- カルビナイト促進オーバーレイ -->
+    <div class="kalbi-overlay" id="kalbiOverlay">
+        <div class="kalbi-message">
+            <button class="kalbi-close" onclick="hideKalbiOverlay()">&times;</button>
+            <span class="kalbi-icon">🥩</span>
+            <h3>カルビナイトで繋がろう！</h3>
+            <p>学生・新卒の皆さんとの交流の場<br>毎月開催のカルビナイトにぜひご参加ください</p>
+            <div class="btn btn-secondary" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSd19Bs0c19alTYRxvXQdyqEICvfc7Vo49lV31bl85wlKuaLnQ/viewform', '_blank')">
+                今すぐ参加申込
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">AutoAIze</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">ホーム</a></li>
+                        <li><a href="#services">事業内容</a></li>
+                        <li><a href="#students">学生の活躍</a></li>
+                        <li><a href="#company">会社情報</a></li>
+                        <li><a href="#recruitment">採用情報</a></li>
+                        <li><a href="#contact">お問い合わせ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="ai-circuit">
+            <div class="circuit-line" style="width: 200px; height: 1px; top: 100px; left: 150px; animation-delay: 0s;"></div>
+            <div class="circuit-line" style="width: 150px; height: 1px; top: 200px; left: 300px; animation-delay: 0.5s;"></div>
+            <div class="circuit-line" style="width: 100px; height: 1px; top: 300px; left: 200px; animation-delay: 1s;"></div>
+            <div class="circuit-line" style="width: 180px; height: 1px; top: 400px; left: 250px; animation-delay: 1.5s;"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>AI革命の<br>最前線へ</h1>
+                <p>次世代システム開発・AIコンサルティングで企業のデジタル変革を実現</p>
+                <div class="cta-buttons">
+                    <a href="#services" class="btn btn-primary">事業内容を見る</a>
+                    <a href="#recruitment" class="btn btn-secondary">採用情報を見る</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>事業領域</h2>
+                <p>4つの専門分野で企業のAI化を推進</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">01</div>
+                    <h3>System Development</h3>
+                    <p>次世代ビジネスシステム、Webアプリケーション、モバイルソリューションの設計・開発・運用を一気通貫で提供</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">02</div>
+                    <h3>System Consulting</h3>
+                    <p>DX戦略立案から実行まで。システム設計、要件定義、プロジェクトマネジメントによる変革支援</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">03</div>
+                    <h3>AI Development</h3>
+                    <p>機械学習、深層学習を活用したAIシステム開発。画像・音声認識、予測分析、自動化システム構築</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">04</div>
+                    <h3>AI Consulting</h3>
+                    <p>AI導入戦略策定、データ活用最適化、AI人材育成プログラム、ROI最大化コンサルティング</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths Section -->
+    <section class="strengths">
+        <div class="container">
+            <div class="section-title">
+                <h2>コアストレングス</h2>
+                <p>最先端技術と豊富な実績で、お客様のビジネスを次のレベルへ</p>
+            </div>
+            <div class="strengths-grid">
+                <div class="strength-item">
+                    <div class="strength-icon">⚡</div>
+                    <h3>Next-Gen Technology</h3>
+                    <p>最新AI技術とクラウドインフラを駆使し、スケーラブルで革新的なソリューションを構築</p>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-icon">🎯</div>
+                    <h3>Enterprise Focus</h3>
+                    <p>製造業、金融、ヘルスケア等、多様な業界での豊富な実績と深い業界知識</p>
+                </div>
+                <div class="strength-item">
+                    <div class="strength-icon">🔄</div>
+                    <h3>End-to-End Solution</h3>
+                    <p>戦略立案から実装、運用まで。ワンストップで提供する包括的ソリューション</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section id="students" class="students">
+        <div class="container">
+            <div class="section-title">
+                <h2>学生インターン・新卒の活躍</h2>
+                <p>次世代を担う若手メンバーが、AutoAIzeの革新を牽引</p>
+            </div>
+            
+            <!-- 活躍ハイライト -->
+            <div class="student-highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">🚀</div>
+                    <h3>プロジェクトリード率</h3>
+                    <div class="highlight-number">40%</div>
+                    <p>学生・新卒がリードする<br>プロジェクトの割合</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">💡</div>
+                    <h3>イノベーション貢献</h3>
+                    <div class="highlight-number">65%</div>
+                    <p>新機能・新サービスの<br>アイデア提案率</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">📈</div>
+                    <h3>成長スピード</h3>
+                    <div class="highlight-number">3x</div>
+                    <p>業界平均と比較した<br>スキル習得速度</p>
+                </div>
+            </div>
+
+            <!-- 学生プロフィール -->
+            <div class="student-profiles">
+                <h3 class="section-subtitle">メンバー紹介</h3>
+                <div class="profiles-grid">
+                    <div class="profile-card" onclick="window.open('tanaka-taro.html', '_blank')" style="cursor: url('tongs.svg') 16 16, pointer;">
+                        <div class="profile-image">
+                            <div class="profile-placeholder">👨‍💻</div>
+                        </div>
+                        <h4>田中 太郎</h4>
+                        <p class="profile-role">AIエンジニア / 東京大学4年</p>
+                        <p class="profile-achievement">🏆 社内AIコンペ優勝<br>🚀 画像認識システム開発リード</p>
+                        <div class="profile-skills">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">Computer Vision</span>
+                        </div>
+                        <div class="profile-social">
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">GitHub</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">LinkedIn</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">Twitter</a>
+                        </div>
+                        <div class="profile-overlay">
+                            <span>詳細を見る →</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card" onclick="window.open('sato-hanako.html', '_blank')" style="cursor: url('tongs.svg') 16 16, pointer;">
+                        <div class="profile-image">
+                            <div class="profile-placeholder">👩‍💻</div>
+                        </div>
+                        <h4>佐藤 花子</h4>
+                        <p class="profile-role">フルスタック開発者 / 慶應義塾大学3年</p>
+                        <p class="profile-achievement">🏆 ハッカソン3回入賞<br>🚀 ECサイトリニューアル担当</p>
+                        <div class="profile-skills">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">AWS</span>
+                        </div>
+                        <div class="profile-social">
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">GitHub</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">Qiita</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">Blog</a>
+                        </div>
+                        <div class="profile-overlay">
+                            <span>詳細を見る →</span>
+                        </div>
+                        <div class="profile-testimonial">
+                            <div class="testimonial-content">
+                                <p>"インターン生でも重要なプロジェクトを任せてもらえる環境に驚きました。失敗を恐れずチャレンジできる文化があり、カルビナイトでの交流も最高です！"</p>
+                            </div>
+                            <div class="testimonial-button">
+                                <span>詳細を見る →</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card" onclick="window.open('suzuki-ichiro.html', '_blank')" style="cursor: url('tongs.svg') 16 16, pointer;">
+                        <div class="profile-image">
+                            <div class="profile-placeholder">🧑‍💻</div>
+                        </div>
+                        <h4>鈴木 一郎</h4>
+                        <p class="profile-role">データサイエンティスト / 早稲田大学院1年</p>
+                        <p class="profile-achievement">🏆 Kaggle Expert<br>🚀 需要予測モデル構築</p>
+                        <div class="profile-skills">
+                            <span class="skill-tag">R</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Machine Learning</span>
+                        </div>
+                        <div class="profile-social">
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">Kaggle</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">Medium</a>
+                            <a href="#" class="social-link" onclick="event.stopPropagation();">GitHub</a>
+                        </div>
+                        <div class="profile-overlay">
+                            <span>詳細を見る →</span>
+                        </div>
+                        <div class="profile-testimonial">
+                            <div class="testimonial-content">
+                                <p>"データ分析の深さと実装力を同時に学べる環境が魅力。実際のビジネス課題に取り組むことで、理論だけでは得られない実践的なスキルが身につきました！"</p>
+                            </div>
+                            <div class="testimonial-button">
+                                <span>詳細を見る →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- プロジェクト実績 -->
+            <div class="student-projects">
+                <h3 class="section-subtitle">学生主導プロジェクト</h3>
+                <div class="projects-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024.10</div>
+                        <div class="timeline-content">
+                            <h4>AIチャットボット開発</h4>
+                            <p>カスタマーサポート業務を70%効率化。3名の学生チームが2ヶ月で実装完了。</p>
+                            <div class="project-members">
+                                <span class="member-tag">田中（リード）</span>
+                                <span class="member-tag">山田</span>
+                                <span class="member-tag">伊藤</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024.08</div>
+                        <div class="timeline-content">
+                            <h4>在庫最適化システム</h4>
+                            <p>機械学習を活用した需要予測により、在庫コストを35%削減。</p>
+                            <div class="project-members">
+                                <span class="member-tag">鈴木（リード）</span>
+                                <span class="member-tag">佐藤</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024.06</div>
+                        <div class="timeline-content">
+                            <h4>社内ツールDX化</h4>
+                            <p>レガシーシステムをモダン化し、業務効率を2倍に改善。</p>
+                            <div class="project-members">
+                                <span class="member-tag">佐藤（リード）</span>
+                                <span class="member-tag">高橋</span>
+                                <span class="member-tag">渡辺</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- インターン体験談 -->
+            <div class="intern-testimonials">
+                <h3 class="section-subtitle">インターン体験談</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>実際のプロジェクトでAI開発をリードさせてもらい、学校では得られない実践的なスキルが身につきました。メンターの方々のサポートも手厚く、毎日が成長の連続です！</p>
+                        <div class="testimonial-author">
+                            <strong>田中 太郎</strong>
+                            <span>東京大学 4年 / AIエンジニア</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>インターン生でも重要なプロジェクトを任せてもらえる環境に驚きました。失敗を恐れずチャレンジできる文化があり、カルビナイトでの交流も最高です！</p>
+                        <div class="testimonial-author">
+                            <strong>佐藤 花子</strong>
+                            <span>慶應義塾大学 3年 / フルスタック開発者</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Section -->
+    <section id="recruitment" class="recruitment">
+        <div class="container">
+            <h2>Join The Revolution</h2>
+            <p>AI時代を牽引する次世代エンジニア・コンサルタントを募集</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-secondary">新卒採用</a>
+                <a href="#contact" class="btn btn-secondary">インターンシップ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact</h2>
+                <p>次世代システム・AI導入のご相談はこちら</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="organization">学校名または会社名 *</label>
+                            <input type="text" id="organization" name="organization" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">所属部署または学年 *</label>
+                            <input type="text" id="department" name="department" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name">氏名 *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">お問い合わせ内容 *</label>
+                            <textarea id="message" name="message" placeholder="お問い合わせ内容について詳しくお聞かせください" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">送信</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Company Info</h3>
+                    <div class="contact-item">
+                        <strong>Company:</strong><br>
+                        株式会社AutoAIze
+                    </div>
+                    <div class="contact-item">
+                        <strong>Address:</strong><br>
+                        〒100-0005<br>
+                        東京都千代田区丸の内1-1-1<br>
+                        パレスビル 10F
+                    </div>
+                    <div class="contact-item">
+                        <strong>Tel:</strong><br>
+                        03-1234-5678
+                    </div>
+                    <div class="contact-item">
+                        <strong>Business Hours:</strong><br>
+                        Mon-Fri 9:00-18:00
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#company">About Us</a></li>
+                        <li><a href="#company">Vision & Mission</a></li>
+                        <li><a href="#company">Culture</a></li>
+                        <li><a href="#company">History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">System Development</a></li>
+                        <li><a href="#services">System Consulting</a></li>
+                        <li><a href="#services">AI Development</a></li>
+                        <li><a href="#services">AI Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Careers</h3>
+                    <ul>
+                        <li><a href="#recruitment">Graduate Recruitment</a></li>
+                        <li><a href="#recruitment">Internship</a></li>
+                        <li><a href="#recruitment">Work Environment</a></li>
+                        <li><a href="#recruitment">Benefits</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#contact">Business Inquiry</a></li>
+                        <li><a href="#contact">Career Inquiry</a></li>
+                        <li><a href="#contact">Access</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoAIze Corporation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Network Background Generation
+        function createNeuralNetwork() {
+            const neuralBg = document.getElementById('neuralBg');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            
+            // Create neurons
+            for (let i = 0; i < 50; i++) {
+                const neuron = document.createElement('div');
+                neuron.className = 'neuron';
+                neuron.style.left = Math.random() * width + 'px';
+                neuron.style.top = Math.random() * height + 'px';
+                neuron.style.animationDelay = Math.random() * 2 + 's';
+                neuralBg.appendChild(neuron);
+            }
+            
+            // Create connections
+            for (let i = 0; i < 30; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'connection';
+                connection.style.left = Math.random() * width + 'px';
+                connection.style.top = Math.random() * height + 'px';
+                connection.style.width = Math.random() * 200 + 50 + 'px';
+                connection.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                connection.style.animationDelay = Math.random() * 3 + 's';
+                neuralBg.appendChild(connection);
+            }
+        }
+        
+        // Initialize neural network
+        createNeuralNetwork();
+        
+        // Regenerate on resize
+        window.addEventListener('resize', () => {
+            document.getElementById('neuralBg').innerHTML = '';
+            createNeuralNetwork();
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('お問い合わせありがとうございます。24時間以内に担当者よりご連絡いたします。');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.98)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            }
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.ai-circuit');
+            if (parallax) {
+                const speed = scrolled * 0.5;
+                parallax.style.transform = `translate(-50%, -50%) rotate(${speed * 0.1}deg)`;
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards and strength items
+        document.querySelectorAll('.service-card, .strength-item, .profile-card, .highlight-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // スクロール監視とカルビナイトオーバーレイ表示
+        let overlayActive = false;
+        let overlayTimeout = null;
+
+        // ページ訪問でのオーバーレイ表示チェック
+        const overlayShownKey = 'kalbiOverlayShown_' + window.location.pathname;
+        let overlayShown = localStorage.getItem(overlayShownKey) === 'true';
+
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const documentHeight = document.documentElement.scrollHeight;
+            const windowHeight = window.innerHeight;
+            const scrollPercent = scrolled / (documentHeight - windowHeight);
+            
+            // オーバーレイが既に表示済みの場合は何もしない
+            if (overlayShown) {
+                return;
+            }
+            
+            // 70%以上スクロールした時にオーバーレイ表示
+            if (scrollPercent >= 0.7) {
+                showKalbiOverlay();
+                overlayShown = true;
+                // ローカルストレージに記録
+                localStorage.setItem(overlayShownKey, 'true');
+            }
+        });
+
+        function showKalbiOverlay() {
+            const overlay = document.getElementById('kalbiOverlay');
+            console.log('showKalbiOverlay called, overlay element:', overlay);
+            
+            if (!overlay) {
+                console.error('Overlay element not found!');
+                return;
+            }
+            
+            // 表示開始
+            overlay.style.display = 'flex';
+            overlayActive = true;
+            console.log('Overlay display set to flex, overlayActive:', overlayActive);
+            
+            // 少し遅れてフェードイン
+            setTimeout(() => {
+                overlay.classList.add('show');
+                console.log('Show class added to overlay');
+            }, 200);
+            
+            // 6秒後に自動でフェードアウト
+            overlayTimeout = setTimeout(() => {
+                hideKalbiOverlay();
+            }, 6000);
+        }
+
+        // グローバル関数として定義（HTMLから呼び出し可能）
+        window.hideKalbiOverlay = function() {
+            const overlay = document.getElementById('kalbiOverlay');
+            
+            // タイムアウトをクリア
+            if (overlayTimeout) {
+                clearTimeout(overlayTimeout);
+                overlayTimeout = null;
+            }
+            
+            // フェードアウト開始
+            overlay.classList.remove('show');
+            overlay.classList.add('hide');
+            
+            // アニメーション完了後に非表示
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                overlay.classList.remove('hide');
+                overlayActive = false;
+            }, 2000);
+        }
+
+        // オーバーレイのクリック処理
+        document.getElementById('kalbiOverlay').addEventListener('click', function(e) {
+            // 参加ボタン以外をクリックした場合は閉じる
+            const participateButton = e.target.closest('.btn');
+            const closeButton = e.target.closest('.kalbi-close');
+            
+            if (!participateButton || closeButton) {
+                hideKalbiOverlay();
+            }
+        });
+
+        // ESCキーでオーバーレイを閉じる
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlayActive) {
+                hideKalbiOverlay();
+            }
+        });
+
+        // カルビナイト吹き出しメッセージ
+        const kalbiMessages = [
+            "一緒に焼肉食べようよ～ 🥩",
+            "今日もお疲れさま！カルビナイトでリフレッシュしない？",
+            "美味しい焼肉で交流しませんか？ 🔥",
+            "仲間と一緒に焼肉パーティーしよう！",
+            "お腹空いてない？カルビナイトで満腹に！",
+            "ジューシーなお肉が君を待ってるよ～",
+            "焼肉を囲んで楽しい時間を過ごそう！",
+            "カルビナイトで新しい友達を作ろう 🎉",
+            "今夜は焼肉で乾杯しませんか？",
+            "みんなでワイワイ焼肉タイム！参加しない？",
+            "特上カルビが食べ放題だよ～ 🥩✨",
+            "焼肉の匂いに誘われて来ない？"
+        ];
+
+        let bubbleTimeout;
+        let lastBubbleTime = 0;
+        let bubbleShown = false;
+
+        function showKalbiBubble() {
+            const bubble = document.getElementById('kalbiBubble');
+            const bubbleText = document.getElementById('bubbleText');
+            const now = Date.now();
+            
+            // 前回表示から3秒以内は表示しない
+            if (now - lastBubbleTime < 3000) {
+                return;
+            }
+            
+            // ランダムメッセージを選択
+            const randomMessage = kalbiMessages[Math.floor(Math.random() * kalbiMessages.length)];
+            bubbleText.textContent = randomMessage;
+            
+            // 吹き出しを表示
+            bubble.classList.remove('hide');
+            bubble.classList.add('show', 'bounce');
+            bubbleShown = true;
+            lastBubbleTime = now;
+            
+            // バウンスアニメーション後にクラスを削除
+            setTimeout(() => {
+                bubble.classList.remove('bounce');
+            }, 1000);
+            
+            // 4秒後に自動で非表示
+            bubbleTimeout = setTimeout(() => {
+                hideBubble();
+            }, 4000);
+        }
+
+        function hideBubble() {
+            const bubble = document.getElementById('kalbiBubble');
+            bubble.classList.remove('show');
+            bubble.classList.add('hide');
+            bubbleShown = false;
+            
+            if (bubbleTimeout) {
+                clearTimeout(bubbleTimeout);
+                bubbleTimeout = null;
+            }
+        }
+
+        // スクロール監視（吹き出し用）
+        let scrollCount = 0;
+        let lastScrollTime = 0;
+
+        window.addEventListener('scroll', function() {
+            const now = Date.now();
+            
+            // スクロール頻度制限（1秒以内の連続スクロールは無視）
+            if (now - lastScrollTime < 1000) {
+                return;
+            }
+            
+            lastScrollTime = now;
+            scrollCount++;
+            
+            // 3回スクロールするごとに吹き出しを表示（ランダム要素追加）
+            if (scrollCount >= 3 && Math.random() < 0.7 && !bubbleShown) {
+                showKalbiBubble();
+                scrollCount = 0; // リセット
+            }
+        });
+
+        // カルビナイトボタンホバー時にも吹き出し表示
+        document.querySelector('.kalbi-night-button').addEventListener('mouseenter', function() {
+            if (!bubbleShown && Math.random() < 0.4) {
+                showKalbiBubble();
+            }
+        });
+
+        // 吹き出しクリックで非表示
+        document.getElementById('kalbiBubble').addEventListener('click', function(e) {
+            e.stopPropagation();
+            hideBubble();
+        });
+
+        // お肉をつまむエフェクト
+        document.addEventListener('click', function(e) {
+            // 必ずお肉を表示（100%の確率）
+            const meat = document.createElement('div');
+            meat.className = 'meat-grab';
+            meat.innerHTML = '🥩';
+            meat.style.left = e.clientX - 12 + 'px';
+            meat.style.top = e.clientY - 12 + 'px';
+            document.body.appendChild(meat);
+            
+            // アニメーション終了後に要素を削除
+            setTimeout(() => {
+                meat.remove();
+            }, 800);
+        });
+    </script>
+
+    <!-- 固定カルビナイトボタン -->
+    <div class="kalbi-night-button" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSd19Bs0c19alTYRxvXQdyqEICvfc7Vo49lV31bl85wlKuaLnQ/viewform', '_blank')">
+        <span class="kalbi-text">カルビナイトに参加</span>
+        <span class="kalbi-icon">🥩</span>
+        <div class="kalbi-bubble" id="kalbiBubble">
+            <span id="bubbleText">一緒に焼肉食べようよ～</span>
+        </div>
+    </div>
+</body>
+</html>
